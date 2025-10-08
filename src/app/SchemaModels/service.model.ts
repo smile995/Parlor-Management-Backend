@@ -1,0 +1,25 @@
+import { Schema, model } from "mongoose";
+import { IService } from "../Interfaces/service.interface";
+
+const postSchema = new Schema<IService>(
+  {
+    name: { type: String, required: true },
+    description: { type: String, required: true },
+    category: { type: String, required: true },
+    price: { type: Number, required: true },
+    discount: { type: Number, default: 0 },
+    duration: { type: String, required: true },
+    image: { type: String, required: true },
+    rating: { type: Number, default: 0 },
+    totalOrder: { type: Number, default: 0 },
+    products: { type: [String], default: [] },
+    benefits: { type: [String], default: [] },
+    availableStaff: { type: [String], default: [] },
+    preparation: { type: String, default: "" },
+    isDeleted: { type: Boolean, default: false },
+    status: { type: String, default: "available" },
+  },
+  { timestamps: true }
+);
+
+export const PostModel = model<IService>("Service", postSchema);

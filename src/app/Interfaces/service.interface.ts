@@ -12,7 +12,9 @@ export interface IService {
   products?: string[]; // products used in the service
   benefits?: string[]; // customer benefits
   availableStaff?: string[]; // staff names for booking
-  slots?: string[]; // available booking times
+  isDeleted?: boolean; // soft delete flag
   preparation?: string; // instructions for customer
   status?: string; // service availability
+  createdAt?: Date;
+  updatedAt?: Date;
 }

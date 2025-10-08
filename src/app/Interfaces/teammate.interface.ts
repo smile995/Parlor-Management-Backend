@@ -1,8 +1,8 @@
 export interface ITeammate {
-  id: number;
+  _id: number;
   name: string;
   age: number;
-  gender: string
+  gender: string;
   experience: string;
   expertIn: string[];
   rating: number;
@@ -10,5 +10,9 @@ export interface ITeammate {
   contact: string;
   photo: string;
   bio: string;
-  status:  string
+  isWorking: boolean;
+  status: string; 
+  createdAt?: Date;
+  updatedAt?: Date;
 }
+ 
