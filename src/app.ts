@@ -1,13 +1,20 @@
 // const express = require('express')
-import express from 'express'
-const app = express()
-const port = 3000
+import express from "express";
+const app = express();
+import cors from "cors";
+// middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  cors({
+    origin: ["http://localhost:3000"],
+    credentials: true,
+  })
+);
 
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
+app.get("/", (req, res) => {
+  res.send("Jerin parlour backend is running");
+});
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+
 export default app;
