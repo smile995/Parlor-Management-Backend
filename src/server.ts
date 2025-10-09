@@ -14,4 +14,4 @@ async function server() {
     console.log(error);
   }
 }
-server();
+server(); 

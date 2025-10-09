@@ -2,8 +2,10 @@
 
 This is the backend API for Jerin Parlour, built with Node.js, Express, TypeScript, and MongoDB. It provides RESTful endpoints for managing parlour services, packages, categories, staff, and user authentication.
 
-## Features
+## ER Diagram 
+- [ER Diagram](https://lucid.app/lucidchart/c2074163-b5a6-4aed-82fd-0e8129d08e99/edit?viewport_loc=-3444%2C-1140%2C5305%2C2445%2C0_0&invitationId=inv_2bf89bd0-2470-43e7-a5cb-79766265e967)
 
+## Features
 - User authentication (signup, login)
 - Service management (CRUD)
 - Package management
