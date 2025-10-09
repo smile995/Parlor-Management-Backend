@@ -2,6 +2,7 @@
 import express from "express";
 const app = express();
 import cors from "cors";
+import { router } from "./api";
 // middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -12,9 +13,10 @@ app.use(
   })
 );
 
+app.use("/api", router);
+
 app.get("/", (req, res) => {
   res.send("Jerin parlour backend is running");
 });
-
 
 export default app;
