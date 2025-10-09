@@ -1,27 +1,58 @@
 # Parlour Management Backend
 
-This is the backend API for Jerin Parlour, built with Node.js, Express, TypeScript, and MongoDB. It provides RESTful endpoints for managing parlour services, packages, categories, staff, and user authentication.
+Backend API for Jerin Parlour, built with Node.js, Express, TypeScript, and MongoDB. It provides RESTful endpoints for managing parlour services, packages, categories, staff, bookings, reviews, and user authentication.
 
-## ER Diagram 
-- [ER Diagram](https://lucid.app/lucidchart/c2074163-b5a6-4aed-82fd-0e8129d08e99/edit?viewport_loc=-3444%2C-1140%2C5305%2C2445%2C0_0&invitationId=inv_2bf89bd0-2470-43e7-a5cb-79766265e967)
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [ER Diagram](#er-diagram)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Development](#development)
+  - [Build](#build)
+  - [Production Start](#production-start)
+- [API Endpoints](#api-endpoints)
+- [Deployment](#deployment)
+- [License](#license)
+- [Author](#author)
+
+---
 
 ## Features
-- User authentication (signup, login)
-- Service management (CRUD)
-- Package management
+
+- User authentication (register, login)
 - Category management
-- Staff management
+- Service management
+- Package management
+- Booking management
+- Staff (teammate) management
 - Client reviews
 - Secure environment configuration
 - CORS support for frontend integration
+
+---
+
+## ER Diagram
+
+[View ER Diagram](https://lucid.app/lucidchart/c2074163-b5a6-4aed-82fd-0e8129d08e99/edit?viewport_loc=-3444%2C-1140%2C5305%2C2445%2C0_0&invitationId=inv_2bf89bd0-2470-43e7-a5cb-79766265e967)
+
+---
 
 ## Tech Stack
 
 - **Node.js**
 - **Express**
 - **TypeScript**
-- **MongoDB** (via Mongoose)
+- **MongoDB** (Mongoose)
 - **Vercel** (deployment ready)
+
+---
 
 ## Project Structure
 
@@ -44,11 +75,20 @@ src/
     Interfaces/
     Middlewares/
     Routes/
+      authRoutes.ts
+      categoryRouter.ts
+      servicesRoutes.ts
+      packagesRoutes.ts
+      bookingRoutes.ts
+      teammateRoutes.ts
+      reviewRoutes.ts
     SchemaModels/
     Services/
     Utils/
     Validations/
 ```
+
+---
 
 ## Getting Started
 
@@ -86,22 +126,45 @@ npm run dev
 npm run build
 ```
 
-### Start (Production)
+### Production Start
 
 ```sh
 npm start
 ```
 
+---
+
 ## API Endpoints
 
-- `GET /` — Health check
+Base path: `/api/v1`
+
+| Resource    | Path                    | Description                |
+|-------------|-------------------------|----------------------------|
+| Auth        | `/auth`                 | Register, login            |
+| Categories  | `/categories`           | Manage categories          |
+| Services    | `/services`             | Manage services            |
+| Packages    | `/packages`             | Manage packages            |
+| Bookings    | `/bookings`             | Manage bookings            |
+| Teammates   | `/teammates`            | Manage staff               |
+| Reviews     | `/reviews`              | Manage client reviews      |
+
+Example endpoints:
 - `POST /api/v1/auth/register` — Register user
 - `POST /api/v1/auth/login` — Login user
-- More endpoints for services, packages, categories, staff, and reviews (see source code)
+- `GET /api/v1/categories` — List categories
+- `GET /api/v1/services` — List services
+- `GET /api/v1/packages` — List packages
+- `GET /api/v1/bookings` — List bookings
+- `GET /api/v1/teammates` — List staff
+- `GET /api/v1/reviews` — List reviews
+
+---
 
 ## Deployment
 
-This project is ready to deploy on [Vercel](https://vercel.com/) using the provided `vercel.json`.
+Ready to deploy on [Vercel](https://vercel.com/) using the provided `vercel.json`.
+
+---
 
 ## License
 
@@ -109,4 +172,6 @@ ISC
 
 ---
 
-**Author:** Amir Hamza Ismail
+## Author
+
+Amir Hamza Ismail
