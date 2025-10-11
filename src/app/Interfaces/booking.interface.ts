@@ -1,7 +1,9 @@
+import { ObjectId } from "mongoose";
+
 export interface IBooking {
   _id: string; // MongoDB ObjectId as string
-  customerId: string; // reference to User
-  serviceId: string; // reference to Service
+  customerId: ObjectId; // reference to User
+  serviceId: ObjectId; // reference to Service
   serviceName: string; // reference to Service
   customerImage?: string; // optional profile picture
   price: number; // price at booking time

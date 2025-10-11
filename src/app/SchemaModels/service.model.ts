@@ -1,7 +1,7 @@
 import { Schema, model } from "mongoose";
 import { IService } from "../Interfaces/service.interface";
 
-const postSchema = new Schema<IService>(
+const serviceSchema = new Schema<IService>(
   {
     name: { type: String, required: true },
     description: { type: String, required: true },
@@ -22,4 +22,4 @@ const postSchema = new Schema<IService>(
   { timestamps: true }
 );
 
-export const PostModel = model<IService>("Service", postSchema);
+export const serviceModel = model<IService>("Service", serviceSchema);
