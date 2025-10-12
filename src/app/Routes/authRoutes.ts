@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { userController } from "../Contollers/userController";
 
 const router = Router();
 
@@ -11,9 +12,9 @@ const router = Router();
 // Route: POST /auth/login
 // Description: Login an existing user and send access token + refresh token
 // router.post("/login", authControllers.loginUser);
-router.get("/test", (req, res) => {
-  res.send("Auth route is working");
-});
-
+// router.get("/create", (req, res) => {
+//   res.send("user created SUCCESSFULLY");
+// });
+router.get("/create", userController.createUser);
 
 export const authRoutes = router;
