@@ -1,5 +1,5 @@
 export interface ITeammate {
-  _id: number;
+  _id: string;
   name: string;
   age: number;
   gender: string;
@@ -11,8 +11,7 @@ export interface ITeammate {
   photo: string;
   bio: string;
   isWorking: boolean;
-  status: string; 
+  status: "Available" | "Busy" | "On Leave";
   createdAt?: Date;
   updatedAt?: Date;
 }
- 

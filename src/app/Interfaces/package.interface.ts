@@ -13,7 +13,7 @@ export interface IPackage {
   benefits?: string[]; // e.g., ["Free consultation", "Priority booking"]
   availableStaff?: string[]; // list of staff IDs or names
   preparation?: string; // e.g., "Stay hydrated, avoid caffeine"
-  status?: string; // "active" | "unavailable" | "coming soon"
+  status?: "Active" | "Unavailable" | "Coming Soon"
   isDeleted?: boolean;
   createdAt?: Date;
   updatedAt?: Date; 

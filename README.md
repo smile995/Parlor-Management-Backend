@@ -10,6 +10,7 @@ Backend API for Jerin Parlour, built with Node.js, Express, TypeScript, and Mong
 - [ER Diagram](#er-diagram)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
+- [Data Models](#data-models)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
@@ -35,6 +36,8 @@ Backend API for Jerin Parlour, built with Node.js, Express, TypeScript, and Mong
 - Client reviews
 - Secure environment configuration
 - CORS support for frontend integration
+- Soft delete for packages
+- Automatic timestamps for records
 
 ---
 
@@ -83,10 +86,37 @@ src/
       teammateRoutes.ts
       reviewRoutes.ts
     SchemaModels/
+      package.model.ts
     Services/
     Utils/
     Validations/
 ```
+
+---
+
+## Data Models
+
+### Package Model
+
+- `_id`: String (required)
+- `name`: String (required)
+- `servicesNames`: [String] (required)
+- `availableStaff`: [String] (optional)
+- `description`: String (required)
+- `totalPrice`: Number (required)
+- `benefits`: [String] (optional)
+- `discount`: Number (optional, default: 0)
+- `duration`: String (required)
+- `image`: String (required)
+- `rating`: Number (optional, default: 0)
+- `totalBookings`: Number (optional, default: 0)
+- `products`: [String] (optional)
+- `preparation`: String (optional)
+- `status`: String (optional, default: "Active")
+- `isDeleted`: Boolean (default: false)
+- `createdAt`, `updatedAt`: Date (auto-generated)
+
+Other models (Service, Category, Booking, Teammate, Review, User) follow similar conventions and are defined in `src/app/SchemaModels/`.
 
 ---
 

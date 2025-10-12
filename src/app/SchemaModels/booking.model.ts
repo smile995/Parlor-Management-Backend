@@ -37,6 +37,11 @@ const BookingSchema: Schema = new Schema<IBooking>(
       enum: ["Paid", "Pending", "Failed"],
       default: "Pending",
     },
+    status: {
+      type: String,
+      enum: ["Pending", "Complete", "Cancled"],
+      default: "Pending",
+    },
   },
   {
     timestamps: true, // automatically adds createdAt & updatedAt
