@@ -30,8 +30,6 @@ const getAllServives = async (req: Request, res: Response) => {
 };
 const getServivesById = async (req: Request, res: Response) => {
   const id = req?.params?.id;
-  console.log(id);
-  
   try {
     const result = await serviceServices.getServiceByID(id);
     res
@@ -44,8 +42,39 @@ const getServivesById = async (req: Request, res: Response) => {
     res.send(error);
   }
 };
+const deleteServivesById = async (req: Request, res: Response) => {
+  const id = req?.params?.id;
+  try {
+    const result = await serviceServices.deletedServiceByID(id);
+    res
+      .send({
+        message: "Service Deleted successfully",
+        data: result,
+      })
+      .sendStatus(200);
+  } catch (error) {
+    res.send(error);
+  }
+};
+const updateService = async (req: Request, res: Response) => {
+  const id = req?.params?.id;
+  const updatedService = req.body;
+  try {
+    const result = await serviceServices.updateService(id, updatedService);
+    res
+      .send({
+        message: "Service updated successfully",
+        data: result,
+      })
+      .sendStatus(200);
+  } catch (error) {
+    res.send(error);
+  }
+};
 export const serviceControllers = {
   createService,
   getAllServives,
   getServivesById,
+  deleteServivesById,
+  updateService,
 };

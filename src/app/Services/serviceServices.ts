@@ -21,11 +21,33 @@ const getAllServices = async () => {
     return error;
   }
 };
-const getServiceByID = async (id:String) => {
-
-
+const getServiceByID = async (id: String) => {
   try {
-    const result = await serviceModel.findById({_id:id}).lean();
+    const result = await serviceModel.findById({ _id: id }).lean();
+    return result;
+  } catch (error) {
+    return error;
+  }
+};
+const deletedServiceByID = async (id: String) => {
+  try {
+    const result = await serviceModel.findByIdAndUpdate(
+      { _id: id },
+      { isDeleted: true },
+      { new: true }
+    );
+    return result;
+  } catch (error) {
+    return error;
+  }
+};
+const updateService = async (id: String, service: Partial<IService>) => {
+  try {
+    const result = await serviceModel.findByIdAndUpdate(
+      id,
+      { $set: service },
+      { new: true, runValidators: true }
+    );
     return result;
   } catch (error) {
     return error;
@@ -35,5 +57,7 @@ const getServiceByID = async (id:String) => {
 export const serviceServices = {
   createServiceIntoDB,
   getAllServices,
-  getServiceByID
+  deletedServiceByID,
+  getServiceByID,
+  updateService,
 };
