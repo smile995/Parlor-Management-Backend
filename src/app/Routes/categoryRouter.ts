@@ -1,14 +1,14 @@
 import { Router } from "express";
+import { categoryControllers } from "../Contollers/categoryController";
 
 const router = Router();
 //mainUrl/api/category/commingHere
 
-
-// Route: GET /category/test
-// Description: Test route to check if category router is working
-router.get("/create", (req, res) => {
-  res.send("category route is working");
-});
+router.post("/create", categoryControllers.createCategory);
+router.get("/", categoryControllers.getCategories);
+router.get("/:id", categoryControllers.getCategoryById);
+router.put("/:id", categoryControllers.updateCategoryById);
+router.patch("/:id", categoryControllers.deleteCategoryById);
 
 
 export const categoryRouter = router;

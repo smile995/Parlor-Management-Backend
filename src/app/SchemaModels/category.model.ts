@@ -23,6 +23,6 @@ const CategorySchema = new Schema<ICategory>(
 );
 
 export const categoryModel = mongoose.model<ICategory>(
-  "Booking",
+  "Category",
   CategorySchema
 );
