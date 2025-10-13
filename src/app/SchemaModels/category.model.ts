@@ -14,7 +14,8 @@ const CategorySchema = new Schema<ICategory>(
     packageCount: { type: Number, default: 0 },
     serviceCount: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
-    _id: { type: String, required: true },
+    isDeleted: { type: Boolean, default: false },
+   
   },
   {
     timestamps: true, // automatically adds createdAt & updatedAt

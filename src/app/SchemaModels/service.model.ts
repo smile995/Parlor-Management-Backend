@@ -15,9 +15,13 @@ const serviceSchema = new Schema<IService>(
     products: { type: [String], default: [] },
     benefits: { type: [String], default: [] },
     availableStaff: { type: [String], default: [] },
-    preparation: { type: String, default: "" },
+    preparation: { type: String,  },
     isDeleted: { type: Boolean, default: false },
-    status: { type: String, default: "available" },
+    status: {
+      type: String,
+      enum: ["Available", "Busy", "Unavailable"],
+      default: "Available",
+    },
   },
   { timestamps: true }
 );

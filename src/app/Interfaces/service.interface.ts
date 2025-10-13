@@ -1,5 +1,5 @@
 export interface IService {
-  _id: string; // or string if coming from MongoDB ObjectId
+  _id?: string; // or string if coming from MongoDB ObjectId
   name: string;
   description: string;
   category: string; // e.g., Hair, Skin, Nails
@@ -14,7 +14,7 @@ export interface IService {
   availableStaff?: string[]; // staff names for booking
   isDeleted?: boolean; // soft delete flag
   preparation?: string; // instructions for customer
-  status?: string; // service availability
+  status?: "Available" | "Busy"| "Unavailable"; // service availability
   createdAt?: Date;
   updatedAt?: Date;
 }

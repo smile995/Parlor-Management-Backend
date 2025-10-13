@@ -5,6 +5,7 @@ export interface ICategory {
   serviceCount?: number; // total services in this category
   packageCount?: number; // total packages in this category
   isActive?: boolean; // toggle visibility
+  isDeleted?: boolean; // soft delete flag
   createdAt?: Date;
   updatedAt?: Date;
 }
