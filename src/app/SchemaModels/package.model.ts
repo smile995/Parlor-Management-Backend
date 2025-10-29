@@ -3,7 +3,7 @@ import { IPackage } from "../Interfaces/package.interface";
 
 const packageSchema = new Schema<IPackage>(
   {
-    _id: { type: String, required: true },
+   
     name: { type: String, required: true },
     servicesNames: { type: [String], required: true },
     availableStaff: { type: [String], required: false },

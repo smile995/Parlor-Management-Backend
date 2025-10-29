@@ -1,5 +1,5 @@
 export interface IPackage {
-  _id: string;
+  _id?: string;
   name: string; // e.g., "Bridal Glow Package"
   servicesNames: string[]; // list of service IDs or names
   description: string; // brief overview of the package
