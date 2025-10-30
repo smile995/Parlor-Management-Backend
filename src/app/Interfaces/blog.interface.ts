@@ -1,7 +1,7 @@
 export interface IBlog {
   _id: string;
   title: string;
-  slug: string; // SEO-friendly URL
+  slug?: string; // SEO-friendly URL
   author: string; // could be userId or name
   category: string; // e.g., "Skincare", "Makeup", "Haircare"
   tags?: string[]; // ["bridal", "glow", "tips"]

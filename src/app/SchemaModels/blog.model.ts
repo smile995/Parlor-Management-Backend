@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import { IBlog, IComment } from "../Interfaces/blog.interface";
-
+import slugify from "slugify";
 
 
 const CommentSchema = new Schema<IComment>(
@@ -16,7 +16,7 @@ const CommentSchema = new Schema<IComment>(
 const BlogSchema = new Schema<IBlog>(
   {
     title: { type: String, required: true, trim: true },
-    slug: { type: String, required: true, unique: true, lowercase: true },
+    slug: { type: String,  unique: true, lowercase: true },
     author: { type: String, required: true, trim: true },
     category: { type: String, required: true, trim: true },
     tags: [{ type: String, trim: true }],
@@ -36,6 +36,12 @@ const BlogSchema = new Schema<IBlog>(
   { timestamps: true }
 );
 
-
+BlogSchema.pre("save",function(next){
+  if(this.isModified("title")|| this.isNew){
+    const base= slugify(this.title,{lower:true})
+    this.slug=`${base}-${Date.now()}`
+  }
+  next();
+})
 
 export const BlogModel = mongoose.model<IBlog>("Blog", BlogSchema);
